@@ -1,0 +1,54 @@
+---
+import { Content, frontmatter } from '../homepage.md';
+
+export function getStaticPaths() {
+	return [undefined, 'iki', 'gh', 'tg'].map(alias => ({ params: { alias } }));
+}
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{frontmatter.title}</title>
+	</head>
+	<body>
+		<main>
+			<h1>{frontmatter.title}</h1>
+			<Content />
+			<h2>SSH public keys</h2>
+			{frontmatter.sshKeys.map(({ name, id, key }) => (
+				<p>
+					<strong>{name}</strong> · <a href={`/${id}.pub`} download>Download .pub</a>
+					<br />
+					<code>{key}</code>
+				</p>
+			))}
+		</main>
+		<script>
+			for (const code of document.querySelectorAll<HTMLElement>('main code')) {
+				code.title = 'click to copy';
+				code.addEventListener('click', () => navigator.clipboard.writeText(code.textContent ?? ''));
+			}
+		</script>
+	</body>
+</html>
+
+<style>
+	body {
+		display: flex;
+		font-family: sans-serif;
+		justify-content: center;
+	}
+
+	main {
+		width: clamp(20rem, 55vw, 70rem);
+	}
+
+	main :global(code) {
+		cursor: pointer;
+		word-break: break-all;
+		background: silver;
+	}
+</style>

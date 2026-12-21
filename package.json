@@ -2,7 +2,9 @@
   "name": "homepage",
   "version": "1.0.0",
   "scripts": {
-    "build": "mkdir -p dist && html-minifier-terser index.html -o dist/index.html --collapse-whitespace --remove-comments --minify-css true --minify-js true && for f in iki gh tg; do cp dist/index.html dist/$f.html; done"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devEngines": {
     "packageManager": {
@@ -14,7 +16,9 @@
   "packageManager": "pnpm@12.14.0",
   "type": "module",
   "devDependencies": {
-    "html-minifier-terser": "^7.2.0",
     "wrangler": "^4.151.1"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
   }
 }
