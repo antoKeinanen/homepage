@@ -1,5 +1,5 @@
 ---
-title: Anto's Homepage
+title: Anto Keinänen
 photo: ./anto.jpg
 sshKeys:
   - name: TKO-äly main key
