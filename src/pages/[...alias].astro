@@ -1,4 +1,5 @@
 ---
+import Favicon from '../components/Favicon.astro';
 import { Content, frontmatter } from '../homepage.md';
 
 export function getStaticPaths() {
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 		<meta name="color-scheme" content="light dark" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{frontmatter.title}</title>
+		<Favicon />
 	</head>
 	<body>
 		<main>

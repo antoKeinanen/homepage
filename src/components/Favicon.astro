@@ -1,0 +1,47 @@
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
+<script>
+	const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
+	const fallback = icon.href;
+	const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+	const strip = new Image();
+	const frames: string[] = [];
+	let timer: number | undefined;
+
+	function syncAnimation() {
+		window.clearInterval(timer);
+		if (!motion.matches || document.hidden) {
+			icon.href = fallback;
+			return;
+		}
+
+		if (!strip.src) strip.src = '/typing.png';
+		if (!frames.length) return;
+
+		let index = 0;
+		timer = window.setInterval(() => {
+			index = (index + 1) % frames.length;
+			icon.href = frames[index];
+		}, 120);
+	}
+
+	// Decode the square frames once so playback only swaps cached URLs.
+	strip.onload = () => {
+		const canvas = document.createElement('canvas');
+		const size = strip.naturalHeight;
+		canvas.width = canvas.height = size;
+		const context = canvas.getContext('2d');
+		if (!context) return;
+
+		for (let x = 0; x < strip.naturalWidth; x += size) {
+			context.clearRect(0, 0, size, size);
+			context.drawImage(strip, -x, 0);
+			frames.push(canvas.toDataURL());
+		}
+		syncAnimation();
+	};
+
+	motion.addEventListener('change', syncAnimation);
+	document.addEventListener('visibilitychange', syncAnimation);
+	syncAnimation();
+</script>
