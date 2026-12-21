@@ -37,7 +37,7 @@ Hi, I'm Anto. I study computer science at the University of Helsinki in Finland 
 
 ### [Hämäläis-Osakunta](https://hamalais-osakunta.fi)
 
-*Student nation with roots in the Häme region*
+*A nearly 400-year-old student nation with roots in the Häme region*
 
 - **September 2026 – present**, IT Officer. I've been leading the development of Hämäläis-Osakunta's new website. I also share other IT committee duties with the team based on our skills and interests. I'll continue as IT Officer in 2027.
 
