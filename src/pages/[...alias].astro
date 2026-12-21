@@ -1,6 +1,9 @@
 ---
 import Favicon from '../components/Favicon.astro';
-import { Content, frontmatter } from '../homepage.md';
+import { Content, compiledContent, frontmatter } from '../homepage.md';
+
+const intro = (await compiledContent()).match(/<p>(.*?)<\/p>/s)?.[1];
+const description = intro?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 export function getStaticPaths() {
 	return [undefined, 'iki', 'gh', 'tg'].map(alias => ({ params: { alias } }));
@@ -14,6 +17,7 @@ export function getStaticPaths() {
 		<meta name="color-scheme" content="light dark" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{frontmatter.title}</title>
+		<meta name="description" content={description} />
 		<Favicon />
 	</head>
 	<body>
